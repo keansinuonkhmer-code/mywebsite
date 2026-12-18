@@ -2,43 +2,101 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Car Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Details — ShopCar</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div class="detail-page">
-    <img id="carImage" src="" alt="Car" />
-    <h1 id="carName"></h1>
-    <h2 id="carPrice"></h2>
-    <p id="carDesc"></p>
+    <div class="detail-nav">
+      <a href="index.html">← Back to ShopCar</a>
+      <a href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
+    </div>
 
-    <button onclick="addToCart()">Add to Cart</button>
-    <a href="https://t.me/sinuonkean" target="_blank">Contact Seller</a>
+    <div id="detailContent">
+      <img id="carImage" src="car.jpg" alt="Car" />
+      <h1 id="carName"></h1>
+      <h2 id="carPrice"></h2>
+      <p id="carDesc"></p>
+
+      <div class="detail-actions">
+        <button type="button" id="addToCartBtn">Add to Cart</button>
+        <a href="https://t.me/sinuonkean" target="_blank" rel="noopener noreferrer">Contact Seller</a>
+      </div>
+      <p id="statusMsg" aria-live="polite"></p>
+    </div>
   </div>
 
   <script>
-    const car = JSON.parse(localStorage.getItem("selectedCar"));
+    const SELECTED_KEY = "selectedCar";
+    const CART_KEY = "cartCars";
 
-    if (car) {
-      document.getElementById("carImage").src = car.image;
-      document.getElementById("carName").innerText = car.name;
-      document.getElementById("carPrice").innerText = car.price;
-      document.getElementById("carDesc").innerText = car.desc;
-    } else {
-      document.querySelector(".detail-page").innerHTML = "<h2>No car selected</h2>";
+    function safeParse(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
     }
 
-    function addToCart() {
-  let cart = JSON.parse(localStorage.getItem("cartCars")) || [];
-  let carToAdd = { ...car };
-  if (!carToAdd.image || carToAdd.image === "") {
-    carToAdd.image = "https://via.placeholder.com/150?text=No+Image";
-  }
-  cart.push(carToAdd);
-  localStorage.setItem("cartCars", JSON.stringify(cart));
-  alert("Car added to cart!");
-}
+    const car = safeParse(SELECTED_KEY, null);
+    const detailContent = document.getElementById("detailContent");
+    const statusMsg = document.getElementById("statusMsg");
+    const cartCountEl = document.getElementById("cartCount");
+
+    function updateCartCount() {
+      const cart = safeParse(CART_KEY, []);
+      const list = Array.isArray(cart) ? cart : [];
+      const totalQty = list.reduce((sum, item) => sum + (Number(item?.qty) || 1), 0);
+      cartCountEl.textContent = String(totalQty);
+    }
+
+    if (car && typeof car === "object") {
+      const imgEl = document.getElementById("carImage");
+      imgEl.src = car.image || "car.jpg";
+      imgEl.alt = car.name || "Car";
+      imgEl.addEventListener("error", () => {
+        if (!imgEl.dataset.fallback) {
+          imgEl.dataset.fallback = "1";
+          imgEl.src = "car.jpg";
+        }
+      });
+
+      document.getElementById("carName").textContent = car.name || "Unnamed Car";
+      document.getElementById("carPrice").textContent = car.price || "";
+      document.getElementById("carDesc").textContent = car.desc || "";
+
+      document.getElementById("addToCartBtn").addEventListener("click", () => {
+        const rawCart = safeParse(CART_KEY, []);
+        const cart = Array.isArray(rawCart) ? rawCart : [];
+
+        const image = car.image && String(car.image).trim() !== "" ? car.image : "car.jpg";
+        const existingIndex = cart.findIndex(
+          (item) => item?.name === car.name && String(item?.price) === String(car.price)
+        );
+
+        if (existingIndex >= 0) {
+          cart[existingIndex].qty = (Number(cart[existingIndex].qty) || 1) + 1;
+        } else {
+          cart.push({
+            name: car.name || "Unnamed Car",
+            price: car.price ?? 0,
+            image,
+            qty: 1
+          });
+        }
+
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        updateCartCount();
+        statusMsg.textContent = "✅ Car added to cart!";
+      });
+    } else {
+      detailContent.innerHTML = '<h2>No car selected</h2><p><a href="index.html">Browse cars</a></p>';
+    }
+
+    updateCartCount();
   </script>
 
 </body>
