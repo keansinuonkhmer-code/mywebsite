@@ -12,13 +12,15 @@
     <div class="logo">ShopCar</div>
 
     <nav>
-      <a href="#" id="homeBtn">Home</a>
-      <a href="#" id="aboutBtn">About</a>
-      <a href="#" id="dealsBtn">Deals</a>
+      <a href="#products" id="homeBtn">Home</a>
+      <a href="#aboutSection" id="aboutBtn">About</a>
+      <a href="deals.html" id="dealsBtn">Deals</a>
       <a href="#" id="savedBtn">Saved</a>
     </nav>
-    <button class="dark-btn" id="darkBtn">🌙 Dark</button>
-    <button class="cart-btn" id="cartBtn" onclick="window.location.href='cart.html'">Cart 🛒 <span id="cartCount">0</span></button>
+    <button type="button" class="dark-btn" id="darkBtn">🌙 Dark</button>
+    <button type="button" class="cart-btn" id="cartBtn" onclick="window.location.href='cart.html'">
+      Cart 🛒 <span id="cartCount">0</span>
+    </button>
   </header>
 
   <section class="hero">
@@ -27,102 +29,96 @@
 
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Search car..." />
-      <button>Search</button>
+      <button type="button" id="searchBtn">Search</button>
     </div>
     <div class="filter-box">
-      <button id="btnAll" onclick="filterCars('all')">All</button>
-      <button id="btnCheap" onclick="filterCars('cheap')">Cheap</button>
-      <button id="btnExpensive" onclick="filterCars('expensive')">Expensive</button>
+      <button type="button" id="btnAll" onclick="filterCars('all')">All</button>
+      <button type="button" id="btnCheap" onclick="filterCars('cheap')">Cheap</button>
+      <button type="button" id="btnExpensive" onclick="filterCars('expensive')">Expensive</button>
     </div>
   </section>
 
   <section class="products" id="products">
     <h2>Featured Cars</h2>
-
-    <div class="car-grid" id="carGrid">
-      <!-- Cars will show from JavaScript -->
-    </div>
+    <div class="car-grid" id="carGrid"></div>
   </section>
 
   <div class="detail-modal" id="detailModal">
     <div class="modal-content">
       <span class="close-btn" id="closeBtn">&times;</span>
-      <img id="detailImage" src="" alt="Car" />
+      <img id="detailImage" src="car.jpg" alt="Car" />
       <h2 id="detailName"></h2>
       <p id="detailPrice"></p>
       <p id="detailDesc"></p>
 
-      <button class="add-cart">Add to Cart</button>
-      <a class="telegram-btn" href="https://t.me/sinuonkean" target="_blank">
+      <button type="button" class="add-cart" id="modalAddCartBtn">Add to Cart</button>
+      <a class="telegram-btn" href="https://t.me/sinuonkean" target="_blank" rel="noopener noreferrer">
         Contact Seller
       </a>
     </div>
   </div>
+
   <div class="cart-panel" id="cartPanel">
-  <div class="cart-box">
-    <span class="close-cart" id="closeCart">&times;</span>
-    <h2>Your Cart</h2>
-    <div id="cartItems"></div>
-    <h3 id="cartTotal">Total: $0</h3>
-  </div>
-</div>
-<div class="saved-panel" id="savedPanel">
-  <div class="saved-box">
-    <span class="close-saved" id="closeSaved">&times;</span>
-    <h2>Saved Cars</h2>
-    <div id="savedItems"></div>
-  </div>
-</div>
-<!-- About Section - Stylish -->
-<section id="aboutSection" class="about-section">
-  <div class="about-container">
-    <h2 class="about-title">🌟 About ShopCar 🌟</h2>
-    <div class="about-grid">
-      <div class="about-card">
-        <div class="about-icon">🚗</div>
-        <h3>Our Mission</h3>
-        <p>To provide a seamless and trustworthy platform for car buyers and sellers to connect.</p>
-      </div>
-      <div class="about-card">
-        <div class="about-icon">💡</div>
-        <h3>Our Vision</h3>
-        <p>Become the #1 digital marketplace for cars in Southeast Asia by 2026.</p>
-      </div>
-      <div class="about-card">
-        <div class="about-icon">🤝</div>
-        <h3>Why Choose Us?</h3>
-        <p>✓ Wide selection of cars<br>✓ Direct contact with sellers<br>✓ Best deals & transparent pricing</p>
-      </div>
-      <div class="about-card">
-        <div class="about-icon">📞</div>
-        <h3>Contact Us</h3>
-        <p>Telegram: <a href="https://t.me/sinuonkean" target="_blank">@sinuonkean</a><br>Email: support@shopcar.com</p>
-      </div>
-    </div>
-    <div class="about-quote">
-      <p>"Your dream car is just a click away. Drive your passion with ShopCar!"</p>
-    </div>
-  </div>
-</section>
-<div class="chat-btn" id="chatBtn">💬</div>
-
-<div class="chat-box" id="chatBox">
-  <div class="chat-header">
-    ShopCar Bot 🤖
-  </div>
-
-  <div class="chat-body" id="chatBody">
-    <div class="bot-msg">
-      Hello! Welcome to ShopCar.
+    <div class="cart-box">
+      <span class="close-cart" id="closeCart">&times;</span>
+      <h2>Your Cart</h2>
+      <div id="cartItems"></div>
+      <h3 id="cartTotal">Total: $0</h3>
     </div>
   </div>
 
-  <div class="chat-footer">
-    <input type="text" id="chatInput" placeholder="Type message...">
-    <button onclick="sendMessage()">Send</button>
+  <div class="saved-panel" id="savedPanel">
+    <div class="saved-box">
+      <span class="close-saved" id="closeSaved">&times;</span>
+      <h2>Saved Cars</h2>
+      <div id="savedItems"></div>
+    </div>
+  </div>
+
+  <section id="aboutSection" class="about-section">
+    <div class="about-container">
+      <h2 class="about-title">🌟 About ShopCar 🌟</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">🚗</div>
+          <h3>Our Mission</h3>
+          <p>To provide a seamless and trustworthy platform for car buyers and sellers to connect.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">💡</div>
+          <h3>Our Vision</h3>
+          <p>Become the #1 digital marketplace for cars in Southeast Asia by 2026.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">🤝</div>
+          <h3>Why Choose Us?</h3>
+          <p>✓ Wide selection of cars<br>✓ Direct contact with sellers<br>✓ Best deals &amp; transparent pricing</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">📞</div>
+          <h3>Contact Us</h3>
+          <p>Telegram: <a href="https://t.me/sinuonkean" target="_blank" rel="noopener noreferrer">@sinuonkean</a><br>Email: support@shopcar.com</p>
+        </div>
+      </div>
+      <div class="about-quote">
+        <p>"Your dream car is just a click away. Drive your passion with ShopCar!"</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="chat-btn" id="chatBtn">💬</div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">ShopCar Bot 🤖</div>
+    <div class="chat-body" id="chatBody">
+      <div class="bot-msg">Hello! Welcome to ShopCar.</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Type message..." />
+      <button type="button" onclick="sendMessage()">Send</button>
+    </div>
   </div>
 
   <script src="script.js"></script>
-</div>
 </body>
 </html>
