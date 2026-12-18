@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "2024 Toyota RAV4",
+    "price": "$30,000",
+    "desc": "Reliable SUV with hybrid option, AWD, and spacious interior.",
+    "image": "car.jpg"
+  },
+  {
+    "id": 2,
+    "name": "BMW M4 Competition",
+    "price": "$70,000",
+    "desc": "High-performance coupe with 503 hp and sport suspension.",
+    "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70"
+  },
+  {
+    "id": 3,
+    "name": "Tesla Model 3",
+    "price": "$42,000",
+    "desc": "All-electric sedan with autopilot and fast charging support.",
+    "image": "https://images.unsplash.com/photo-1560958089-b8a1929cea89"
+  }
+]
