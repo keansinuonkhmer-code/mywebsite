@@ -1,35 +1,21 @@
-# 🛒 [Project Name] — E-Commerce Storefront
+# ShopCar
 
-A clean, responsive front-end e-commerce web application built with HTML, CSS, JavaScript, and JSON. Users can browse products, view detailed item pages, explore special deals, and manage their shopping cart.
+A responsive multi-page front-end car marketplace built with HTML, CSS, and Vanilla JavaScript.
 
-## 🌐 Live Demo
-- **Live Site:** [https://your-demo-link.vercel.app](https://your-demo-link.vercel.app)
+## Live Demo
+- Website: https://mywebsite-main-three.vercel.app
+- Seller Contact: https://t.me/sinuonkean
 
-## 📸 Screenshots
-*(Replace these links with your own screenshots after uploading them to your repo)*
-| Home Page | Product Details | Shopping Cart |
-| :---: | :---: | :---: |
-| ![Home](screenshots/home.png) | ![Details](screenshots/detail.png) | ![Cart](screenshots/cart.png) |
+## Pages & Files
+- `index.html` — Main catalog, live search, price filters, saved panel, about section, and chat bot
+- `detail.html` — Selected car details and cart actions
+- `deals.html` — Featured car deals
+- `cart.html` — Cart management and quantity/total calculation
+- `script.js` — Product data, filtering, `localStorage` persistence, and dark mode sync
+- `style.css` — Responsive layout, modals, drawers, and dark theme
 
-## ✨ Features
-- **Product Catalog (`index.html`):** Dynamically loads and displays products from `products.json`.
-- **Product Details (`detail.html`):** Dedicated view showing full product information.
-- **Deals & Promotions (`deals.html`):** Highlights discounted items and special offers.
-- **Shopping Cart (`cart.html`):** Add, view, and manage selected items before checkout.
-- **Responsive Design (`style.css`):** Adapts cleanly to both desktop and mobile screens.
-
-## 🛠️ Tech Stack
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
-- **Data Source:** JSON (`products.json`)
-
-## 📂 Project Structure
-```text
-├── index.html       # Main storefront page
-├── detail.html      # Individual product detail page
-├── deals.html       # Special deals and promotions
-├── cart.html        # Shopping cart page
-├── products.json    # Product catalog data
-├── script.js        # Application logic & interactivity
-├── style.css        # Styling and responsive layout
-├── car.jpg          # Product/banner image asset
-└── README.md        # Project documentation
+## Features
+- Search and filter cars by price (`All`, `Cheap`, `Expensive`)
+- Save cars and manage cart items with `localStorage` (`cartCars`, `savedCars`, `selectedCar`, `theme`)
+- Synchronized dark/light mode across pages
+- Local image fallback handling (`car.jpg`)
