@@ -2,53 +2,116 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Your Cart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — ShopCar</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="cart-page">
-  <h1>Your Cart 🛒</h1>
+  <div class="cart-header">
+    <h1>Your Cart 🛒</h1>
+    <a href="index.html">← Back to ShopCar</a>
+  </div>
   <div id="cartList"></div>
 </div>
 
 <script>
-let cart = JSON.parse(localStorage.getItem("cartCars")) || [];
+const STORAGE_KEY = "cartCars";
 
+function loadCart() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function parsePrice(value) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : 0;
+  if (typeof value === "string") {
+    const num = Number(value.replace(/[^0-9.-]/g, ""));
+    return Number.isFinite(num) ? num : 0;
+  }
+  return 0;
+}
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+let cart = loadCart();
 const list = document.getElementById("cartList");
+
+function saveAndRender() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  showCart();
+}
 
 function showCart() {
   list.innerHTML = "";
   let total = 0;
 
-  if(cart.length === 0){
-    list.innerHTML = "<h2>Your cart is empty 😢</h2>";
+  if (cart.length === 0) {
+    list.innerHTML = `
+      <div class="empty-cart">
+        <h2>Your cart is empty 😢</h2>
+        <a href="index.html">Browse cars</a>
+      </div>
+    `;
     return;
   }
 
   cart.forEach((car, index) => {
-    const price = Number(car.price.replace(/[$,]/g, ""));
-    total += price;
+    const unitPrice = parsePrice(car?.price);
+    const qty = Math.max(1, Number(car?.qty) || 1);
+    total += unitPrice * qty;
 
-    list.innerHTML += `
-      <div class="cart-item">
-        <img src="${car.image}">
-        <div>
-          <h3>${car.name}</h3>
-          <p>${car.price}</p>
-          <button onclick="removeItem(${index})">❌ Remove</button>
-        </div>
-      </div>
+    const safeName = escapeHtml(car?.name || "Unnamed Car");
+    const safeImg = escapeHtml(car?.image || "car.jpg");
+
+    const item = document.createElement("div");
+    item.className = "cart-item";
+
+    const img = document.createElement("img");
+    img.src = safeImg;
+    img.alt = safeName;
+    img.onerror = () => { img.src = "car.jpg"; };
+
+    const info = document.createElement("div");
+    info.innerHTML = `
+      <h3>${safeName}</h3>
+      <p>$${unitPrice.toLocaleString()} × ${qty}</p>
+      <button type="button" data-index="${index}">❌ Remove</button>
     `;
+
+    info.querySelector("button").addEventListener("click", () => removeItem(index));
+
+    item.append(img, info);
+    list.appendChild(item);
   });
 
-  list.innerHTML += `<h2 class="total">Total: $${total}</h2>`;
+  const footer = document.createElement("div");
+  footer.className = "cart-footer";
+  footer.innerHTML = `
+    <h2 class="total">Total: $${total.toLocaleString()}</h2>
+    <button type="button" id="clearCartBtn">Clear Cart</button>
+  `;
+  footer.querySelector("#clearCartBtn").addEventListener("click", () => {
+    cart = [];
+    saveAndRender();
+  });
+
+  list.appendChild(footer);
 }
 
 function removeItem(index) {
   cart.splice(index, 1);
-  localStorage.setItem("cartCars", JSON.stringify(cart));
-  showCart();
+  saveAndRender();
 }
 
 showCart();
